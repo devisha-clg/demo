@@ -1,0 +1,258 @@
+.profile-page {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  .admin-page-header {
+    margin-bottom: 30px;
+  }
+
+  .player-management-toolbar {
+    display: flex;
+    align-items: center;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding: 30px;
+    background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+    border-radius: 16px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+    @media (max-width: 768px) {
+      flex-direction: column;
+      gap: 20px;
+      text-align: center;
+    }
+
+    .profile-avatar-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+
+      .profile-avatar {
+        position: relative;
+        width: 120px;
+        height: 120px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #ffffff;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+
+        &:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .avatar-img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          transition: all 0.3s ease;
+        }
+
+        .upload-overlay {
+          position: absolute;
+          top: 0;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          background: rgba(0, 0, 0, 0.7);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          z-index: 2;
+
+          .upload-spinner {
+            color: white;
+            font-size: 32px;
+            animation: spin 2s linear infinite;
+          }
+        }
+
+        input[type="file"] {
+          display: none;
+        }
+      }
+
+      .upload-profile-btn {
+        cursor: pointer;
+        transition: all 0.3s ease;
+
+        &.disabled {
+          cursor: not-allowed;
+          opacity: 0.6;
+        }
+
+        &:not(.disabled):hover {
+          transform: translateY(-1px);
+        }
+      }
+
+      .upload-instructions {
+        text-align: center;
+        margin-top: 8px;
+
+        small {
+          display: block;
+          line-height: 1.4;
+          color: #64748b;
+        }
+      }
+    }
+
+    .profile-info {
+      flex: 1;
+
+      .font-medium {
+        color: #1e293b;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+
+      .subtext {
+        color: #64748b;
+        font-size: 16px;
+        font-weight: 400;
+      }
+    }
+  }
+
+  .admin-profile-data {
+    background: white;
+    border-radius: 16px;
+    padding: 32px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+
+    h3 {
+      color: #1e293b;
+      margin-bottom: 24px;
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 12px;
+    }
+
+    .form-field-wrapper {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 20px;
+
+      .custom-form-field {
+        flex: 1;
+      }
+
+      .btn-container {
+        margin-top: 4px;
+
+        .otp-btn {
+          min-width: 120px;
+        }
+      }
+
+      .resend-otp-timer {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        color: #64748b;
+        font-size: 14px;
+        margin-top: 8px;
+        padding: 8px 12px;
+        background: #f1f5f9;
+        border-radius: 8px;
+        border: 1px solid #e2e8f0;
+
+        .timer-icon {
+          font-size: 16px;
+          color: #3b82f6;
+        }
+      }
+    }
+
+    .dialog-actions {
+      gap: 16px;
+      margin-top: 32px;
+      padding-top: 24px;
+      border-top: 1px solid #e2e8f0;
+
+      @media (max-width: 640px) {
+        flex-direction: column;
+
+        app-filled-button,
+        app-outline-button {
+          width: 100%;
+        }
+      }
+    }
+  }
+}
+
+// Custom form field styles
+.custom-form-field {
+  width: 100%;
+
+  .mat-mdc-form-field-subscript-wrapper {
+    margin-top: 4px;
+  }
+
+  .mat-mdc-form-field-error-wrapper {
+    padding: 0;
+  }
+
+  .mat-error {
+    font-size: 12px;
+    color: #dc2626;
+  }
+}
+
+.custom-form-field-text {
+  .custom-input-field {
+    min-height: 80px;
+    resize: vertical;
+  }
+}
+
+// Animation keyframes
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// Loading states
+.upload-profile-btn.disabled,
+app-outline-button[disabled] {
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+// Responsive design
+@media (max-width: 640px) {
+  .profile-page {
+    padding: 16px;
+
+    .player-management-toolbar {
+      padding: 20px;
+    }
+
+    .admin-profile-data {
+      padding: 20px;
+    }
+  }
+}
+
+// Accessibility improvements
+.upload-profile-btn:focus-within {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}
+
+// Error state for image
+.profile-avatar.error {
+  .avatar-img {
+    filter: grayscale(100%);
+    opacity: 0.7;
+  }
+}
